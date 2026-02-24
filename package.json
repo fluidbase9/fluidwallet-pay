@@ -1,0 +1,73 @@
+{
+  "name": "@fluidwallet/pay",
+  "version": "1.0.0",
+  "description": "Accept crypto payments on your website in minutes — Pay with Fluid Wallet",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react.esm.js",
+      "require": "./dist/react.js",
+      "types": "./dist/react.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/react.tsx --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts src/react.tsx --format cjs,esm --dts --watch",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "crypto",
+    "payments",
+    "ethereum",
+    "web3",
+    "fluid-wallet",
+    "usdc",
+    "eth",
+    "checkout",
+    "react",
+    "nextjs"
+  ],
+  "author": "Fluid Wallet <dev@fluidwallet.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/fluidbase9/fluidwallet-pay#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fluidbase9/fluidwallet-pay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fluidbase9/fluidwallet-pay/issues"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Wallet Pay — Vanilla Example</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      text-align: center;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; color: #111; }
+    p  { color: #888; font-size: 14px; margin: 0 0 32px; }
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .product-img {
+      width: 60px; height: 60px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+    .product-name { font-weight: 600; color: #111; }
+    .product-price { color: #6366f1; font-size: 18px; font-weight: 700; }
+    #fw-checkout { margin-top: 16px; }
+    .receipt {
+      display: none;
+      margin-top: 20px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+    }
+    .receipt h3 { color: #16a34a; margin: 0 0 8px; font-size: 15px; }
+    .receipt code { font-size: 11px; color: #555; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Nova Store</h1>
+    <p>Complete your purchase below</p>
+
+    <div class="product">
+      <div class="product-img"></div>
+      <div>
+        <p class="product-name">Premium Widget Pro</p>
+        <p class="product-price">$89.00</p>
+      </div>
+    </div>
+
+    <!-- Fluid Wallet Pay button renders here -->
+    <div id="fw-checkout"></div>
+
+    <!-- Success receipt -->
+    <div id="receipt" class="receipt">
+      <h3>✓ Payment confirmed!</h3>
+      <p style="font-size:13px;color:#555;margin:0 0 8px">Transaction hash:</p>
+      <code id="tx-hash"></code>
+    </div>
+  </div>
+
+  <!-- Load the SDK -->
+  <script src="https://js.fluidwallet.com/v1/pay.js"></script>
+  <script>
+    FluidWalletPay.render('#fw-checkout', {
+      apiKey: 'fw_live_YOUR_API_KEY',
+      amount: 89.00,
+      currency: 'USD',
+      merchantWalletAddress: '0xYourMerchantWalletAddress',
+      merchantName: 'Nova Store',
+
+      onSuccess: function(receipt) {
+        document.getElementById('receipt').style.display = 'block';
+        document.getElementById('tx-hash').textContent = receipt.txHash;
+        console.log('Payment confirmed!', receipt);
+      },
+
+      onCancel: function() {
+        console.log('Payment cancelled by user');
+      }
+    });
+  </script>
+</body>
+</html>
